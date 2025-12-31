@@ -5,11 +5,7 @@ from time import sleep
 from bs4 import BeautifulSoup
 from concurrent.futures import ThreadPoolExecutor
 
-alphabet = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 
-            'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 
-            'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 
-            'y', 'z', '0', '1', '2', '3', '4', '5', 
-            '6', '7', '8', '9']
+alphabet = list(string.ascii_letters + string.digits)
 
 config = {'user-agent': getUserAgent.getAgent()}
 proxies = {'http': f'http://{getUserAgent.getProxy()}'}
@@ -43,4 +39,5 @@ def vidmolyGetLinks():
 
 if __name__ == '__main__':
     with ThreadPoolExecutor(max_workers=100) as pool:
+
         pool.submit(vidmolyGetLinks)
